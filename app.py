@@ -72,6 +72,15 @@ if not edited_df.empty:
         "Sinh vien co diem thap nhat:",
         edited_df.loc[edited_df["Tong_ket"].idxmin(), "Ho_ten"]
     )
+st.subheader("3. TRA CỨU THÔNG TIN SINH VIÊN")
+ten_sv = st.selectbox("Chọn sinh viên:", df["Ho_ten"].tolist())
+sv = df[df["Ho_ten"] == ten_sv].iloc[0]
+st.write(f"**Họ tên:** {sv['Ho_ten']}")
+st.write(f"**Điểm chuyên cần:** {sv['Chuyen_can']}")
+st.write(f"**Điểm giữa kỳ:** {sv['Giua_ky']}")
+st.write(f"**Điểm cuối kỳ:** {sv['Cuoi_ky']}")
+st.write(f"**Điểm tổng kết:** {sv['Tong_ket']:.2f}")
+st.write(f"**Xếp loại:** {sv['Xep_loai']}")
 st.subheader("4. Bieu do diem tong ket")
 fig, ax = plt.subplots(figsize=(10, 5))
 ax.barh(
