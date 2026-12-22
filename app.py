@@ -56,6 +56,9 @@ col2.metric(
     "Diem cao nhat",
     round(edited_df["Tong_ket"].max(), 2)
 )
+st.subheader("3. TRA CỨU THÔNG TIN SINH VIÊN")
+ten_sv = st.selectbox("Chọn sinh viên:", df["Ho_ten"].tolist())
+sv = df[df["Ho_ten"] == ten_sv].iloc[0]
 col3.metric(
     "So sinh vien",
     len(edited_df)
